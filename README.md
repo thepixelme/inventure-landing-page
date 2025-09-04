@@ -1,32 +1,38 @@
-# Astro Starter Kit: Basics
+# Inventure
 
-```sh
-npm create astro@latest -- --template basics
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+A modern web application built with Astro.js for fast, content-focused experiences.
 
 ## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
 
 ```text
 /
 ├── public/
 │   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── src/
+│   ├── assets/          # Build-time assets
+│   ├── components/      # Reusable Astro components
+│   ├── layouts/
+│   │   └── Layout.astro # Base HTML layout
+│   └── pages/
+│       └── index.astro  # Homepage
+├── astro.config.mjs     # Astro configuration
+├── tsconfig.json        # TypeScript configuration
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## 🏁 Getting Started
+
+1. Install dependencies:
+   ```sh
+   npm install
+   ```
+
+2. Start the development server:
+   ```sh
+   npm run dev
+   ```
+
+3. Open [http://localhost:4321](http://localhost:4321) in your browser
 
 ## 🧞 Commands
 
@@ -41,6 +47,7 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## 📚 Learn More
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Astro Documentation](https://docs.astro.build) - Learn about Astro features and API
+- [Astro Discord](https://astro.build/chat) - Join the Astro community
