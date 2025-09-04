@@ -1,0 +1,71 @@
+/* Global Typography */
+html {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+	font-variation-settings: normal;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	color: #1a1a1a;
+	background-color: #ffffff;
+}
+
+/* Typography Scale */
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 600;
+	line-height: 1.2;
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+h1 {
+	font-size: 2.5rem;
+	font-weight: 700;
+}
+
+h2 {
+	font-size: 2rem;
+}
+
+h3 {
+	font-size: 1.5rem;
+}
+
+h4 {
+	font-size: 1.25rem;
+}
+
+h5 {
+	font-size: 1.125rem;
+}
+
+h6 {
+	font-size: 1rem;
+}
+
+p {
+	margin-bottom: 1.5rem;
+}
+
+/* Link Styles */
+a {
+	color: #2563eb;
+	text-decoration: none;
+}
+
+a:hover {
+	color: #1d4ed8;
+	text-decoration: underline;
+}
+
+/* Code Typography */
+code {
+	font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+	font-size: 0.875em;
+	background-color: #f1f5f9;
+	padding: 0.125rem 0.25rem;
+	border-radius: 0.25rem;
+}
