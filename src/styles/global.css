@@ -9,7 +9,7 @@ html {
 }
 
 body {
-	color: #1a1a1a;
+	color: #111111;
 	background-color: #ffffff;
 }
 
@@ -52,12 +52,12 @@ p {
 
 /* Link Styles */
 a {
-	color: #2563eb;
+	color: #111111;
 	text-decoration: none;
 }
 
 a:hover {
-	color: #1d4ed8;
+	color: #111111;
 	text-decoration: underline;
 }
 
@@ -65,7 +65,7 @@ a:hover {
 code {
 	font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 	font-size: 0.875em;
-	background-color: #f1f5f9;
+	background-color: #f0f0f0;
 	padding: 0.125rem 0.25rem;
 	border-radius: 0.25rem;
 }
