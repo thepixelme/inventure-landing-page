@@ -3,6 +3,16 @@
 ---
 
 <div id="ai-chat-widget" class="ai-chat-widget collapsed">
+  <!-- Minimized state - floating icon -->
+  <div class="minimized-state">
+    <button class="chat-icon-button" type="button">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="16" fill="#111111"/>
+        <path d="M22 10L14 18L10 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
   <div class="chat-container">
     <!-- Collapsed state - horizontal input bar -->
     <div class="collapsed-state">
@@ -23,6 +33,12 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M22 2L11 13" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="close-button" type="button">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M15 5L5 15" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 5L15 15" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
@@ -117,12 +133,56 @@
     padding: 0;
   }
 
+  .ai-chat-widget.minimized {
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    width: 56px;
+    height: 56px;
+    max-width: 56px;
+    padding: 0;
+  }
+
   .chat-container {
     background: white;
     border-radius: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
     overflow: hidden;
     pointer-events: auto;
+  }
+
+  /* Minimized State Styles */
+  .minimized-state {
+    display: none;
+    pointer-events: auto;
+  }
+
+  .minimized .minimized-state {
+    display: block;
+  }
+
+  .minimized .chat-container {
+    display: none;
+  }
+
+  .chat-icon-button {
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .chat-icon-button:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+    transform: translateY(-2px);
   }
 
   /* Collapsed State Styles */
@@ -195,6 +255,20 @@
   }
 
   .send-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  .close-button {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .close-button:hover {
     background-color: #f3f4f6;
   }
 
@@ -354,6 +428,7 @@
     private expandedInput: HTMLInputElement | null;
     private messagesContainer: HTMLElement | null;
     private isExpanded: boolean;
+    private isMinimized: boolean;
     private isTyping: boolean;
 
     constructor() {
@@ -362,6 +437,7 @@
       this.expandedInput = document.getElementById('chat-input-expanded') as HTMLInputElement;
       this.messagesContainer = document.getElementById('chat-messages');
       this.isExpanded = false;
+      this.isMinimized = false;
       this.isTyping = false;
 
       this.init();
@@ -389,12 +465,25 @@
         this.collapse();
       });
 
+      // Close button (minimize to icon)
+      document.querySelector('.close-button')?.addEventListener('click', () => {
+        this.minimize();
+      });
+
+      // Chat icon button (restore from minimized)
+      document.querySelector('.chat-icon-button')?.addEventListener('click', () => {
+        this.restore();
+      });
+
       // Suggestion chips
       document.querySelectorAll('.chip').forEach(chip => {
         chip.addEventListener('click', (e: Event) => {
           const target = e.target as HTMLElement;
           const message = target.dataset.message;
           if (message) {
+            if (this.isMinimized) {
+              this.restore();
+            }
             this.expand();
             setTimeout(() => {
               this.sendMessage(message);
@@ -413,6 +502,9 @@
     }
 
     handleInputFocus() {
+      if (this.isMinimized) {
+        this.restore();
+      }
       this.expand();
       setTimeout(() => {
         this.expandedInput?.focus();
@@ -422,6 +514,9 @@
     handleInputChange() {
       if (!this.isTyping && this.collapsedInput && this.collapsedInput.value.trim()) {
         this.isTyping = true;
+        if (this.isMinimized) {
+          this.restore();
+        }
         this.expand();
         setTimeout(() => {
           if (this.expandedInput && this.collapsedInput) {
@@ -448,6 +543,27 @@
         if (this.expandedInput) {
           this.expandedInput.value = '';
         }
+      }
+    }
+
+    minimize() {
+      this.isMinimized = true;
+      this.isExpanded = false;
+      this.isTyping = false;
+      this.widget?.classList.remove('expanded');
+      this.widget?.classList.add('minimized');
+      if (this.expandedInput) {
+        this.expandedInput.value = '';
+      }
+      if (this.collapsedInput) {
+        this.collapsedInput.value = '';
+      }
+    }
+
+    restore() {
+      if (this.isMinimized) {
+        this.isMinimized = false;
+        this.widget?.classList.remove('minimized');
       }
     }
 
