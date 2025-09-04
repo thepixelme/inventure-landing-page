@@ -349,10 +349,17 @@
 <script>
   // Chat Widget State Management
   class AIChat {
+    private widget: HTMLElement | null;
+    private collapsedInput: HTMLInputElement | null;
+    private expandedInput: HTMLInputElement | null;
+    private messagesContainer: HTMLElement | null;
+    private isExpanded: boolean;
+    private isTyping: boolean;
+
     constructor() {
       this.widget = document.getElementById('ai-chat-widget');
-      this.collapsedInput = document.getElementById('chat-input');
-      this.expandedInput = document.getElementById('chat-input-expanded');
+      this.collapsedInput = document.getElementById('chat-input') as HTMLInputElement;
+      this.expandedInput = document.getElementById('chat-input-expanded') as HTMLInputElement;
       this.messagesContainer = document.getElementById('chat-messages');
       this.isExpanded = false;
       this.isTyping = false;
@@ -362,11 +369,11 @@
 
     init() {
       // Handle input focus and typing in collapsed state
-      this.collapsedInput.addEventListener('focus', () => this.handleInputFocus());
-      this.collapsedInput.addEventListener('input', () => this.handleInputChange());
+      this.collapsedInput?.addEventListener('focus', () => this.handleInputFocus());
+      this.collapsedInput?.addEventListener('input', () => this.handleInputChange());
       
       // Handle expanded input
-      this.expandedInput.addEventListener('keypress', (e) => {
+      this.expandedInput?.addEventListener('keypress', (e: KeyboardEvent) => {
         if (e.key === 'Enter') {
           this.sendMessage();
         }
@@ -378,24 +385,28 @@
       });
 
       // Minimize button
-      document.querySelector('.minimize-button').addEventListener('click', () => {
+      document.querySelector('.minimize-button')?.addEventListener('click', () => {
         this.collapse();
       });
 
       // Suggestion chips
       document.querySelectorAll('.chip').forEach(chip => {
-        chip.addEventListener('click', (e) => {
-          const message = e.target.dataset.message;
-          this.expand();
-          setTimeout(() => {
-            this.sendMessage(message);
-          }, 300);
+        chip.addEventListener('click', (e: Event) => {
+          const target = e.target as HTMLElement;
+          const message = target.dataset.message;
+          if (message) {
+            this.expand();
+            setTimeout(() => {
+              this.sendMessage(message);
+            }, 300);
+          }
         });
       });
 
       // Click outside to collapse
-      document.addEventListener('click', (e) => {
-        if (this.isExpanded && !this.widget.contains(e.target)) {
+      document.addEventListener('click', (e: Event) => {
+        const target = e.target as HTMLElement;
+        if (this.isExpanded && this.widget && !this.widget.contains(target)) {
           this.collapse();
         }
       });
@@ -404,18 +415,20 @@
     handleInputFocus() {
       this.expand();
       setTimeout(() => {
-        this.expandedInput.focus();
+        this.expandedInput?.focus();
       }, 300);
     }
 
     handleInputChange() {
-      if (!this.isTyping && this.collapsedInput.value.trim()) {
+      if (!this.isTyping && this.collapsedInput && this.collapsedInput.value.trim()) {
         this.isTyping = true;
         this.expand();
         setTimeout(() => {
-          this.expandedInput.value = this.collapsedInput.value;
-          this.expandedInput.focus();
-          this.collapsedInput.value = '';
+          if (this.expandedInput && this.collapsedInput) {
+            this.expandedInput.value = this.collapsedInput.value;
+            this.expandedInput.focus();
+            this.collapsedInput.value = '';
+          }
         }, 300);
       }
     }
@@ -423,7 +436,7 @@
     expand() {
       if (!this.isExpanded) {
         this.isExpanded = true;
-        this.widget.classList.add('expanded');
+        this.widget?.classList.add('expanded');
       }
     }
 
@@ -431,20 +444,22 @@
       if (this.isExpanded) {
         this.isExpanded = false;
         this.isTyping = false;
-        this.widget.classList.remove('expanded');
-        this.expandedInput.value = '';
+        this.widget?.classList.remove('expanded');
+        if (this.expandedInput) {
+          this.expandedInput.value = '';
+        }
       }
     }
 
-    sendMessage(messageText = null) {
-      const message = messageText || this.expandedInput.value.trim();
+    sendMessage(messageText: string | null = null) {
+      const message = messageText || (this.expandedInput ? this.expandedInput.value.trim() : '');
       if (!message) return;
 
       // Add user message
       this.addMessage(message, 'user');
       
       // Clear input
-      if (!messageText) {
+      if (!messageText && this.expandedInput) {
         this.expandedInput.value = '';
       }
 
@@ -454,16 +469,18 @@
       }, 1000);
     }
 
-    addMessage(text, sender) {
+    addMessage(text: string, sender: string) {
       const messageDiv = document.createElement('div');
       messageDiv.className = `message ${sender}-message`;
       messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
       
-      this.messagesContainer.appendChild(messageDiv);
-      this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+      this.messagesContainer?.appendChild(messageDiv);
+      if (this.messagesContainer) {
+        this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+      }
     }
 
-    addBotResponse(userMessage) {
+    addBotResponse(userMessage: string) {
       // Simple response logic for recruitment-related queries
       const responses = {
         'services': "Inventure offers comprehensive recruitment services including executive search, permanent placement, temporary staffing, and talent consulting. We specialize in finding the right candidates for your specific industry needs.",
