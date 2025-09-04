@@ -1,0 +1,494 @@
+---
+// AI Chat Widget Component
+---
+
+<div id="ai-chat-widget" class="ai-chat-widget collapsed">
+  <div class="chat-container">
+    <!-- Collapsed state - horizontal input bar -->
+    <div class="collapsed-state">
+      <div class="chat-input-container">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="16" fill="#111111"/>
+            <path d="M22 10L14 18L10 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <input 
+          type="text" 
+          id="chat-input" 
+          placeholder="What challenges are you experiencing?" 
+          class="chat-input"
+        />
+        <button class="send-button" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Quick suggestion chips -->
+      <div class="suggestion-chips">
+        <button class="chip" data-message="What recruitment services do you offer?">
+          What recruitment services do you offer?
+        </button>
+        <button class="chip" data-message="How does your process work?">
+          How does your process work?
+        </button>
+        <button class="chip" data-message="What makes Inventure different?">
+          What makes Inventure different?
+        </button>
+      </div>
+    </div>
+
+    <!-- Expanded state - full chat interface -->
+    <div class="expanded-state">
+      <div class="chat-header">
+        <div class="header-content">
+          <div class="logo-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="16" fill="#111111"/>
+              <path d="M22 10L14 18L10 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="online-indicator"></span>
+          </div>
+          <div class="header-text">
+            <h3>Inventure AI</h3>
+          </div>
+        </div>
+        <button class="minimize-button" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M19 9L12 16L5 9" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="message bot-message">
+          <div class="message-content">
+            Hey! What's the biggest challenge in your recruitment needs right now?
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-container expanded">
+        <input 
+          type="text" 
+          id="chat-input-expanded" 
+          placeholder="Ask your question" 
+          class="chat-input"
+        />
+        <button class="send-button" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="privacy-notice">
+        This chat may be monitored and recorded per our <a href="#" class="privacy-link">Privacy Policy</a>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ai-chat-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 20px;
+    pointer-events: none;
+  }
+
+  .ai-chat-widget.expanded {
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    width: 400px;
+    max-width: 400px;
+    padding: 0;
+  }
+
+  .chat-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  /* Collapsed State Styles */
+  .collapsed-state {
+    padding: 16px;
+    display: block;
+  }
+
+  .expanded .collapsed-state {
+    display: none;
+  }
+
+  .chat-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .chat-input-container.expanded {
+    margin-bottom: 0;
+    padding: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .logo-icon {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg {
+    display: block;
+  }
+
+  .online-indicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: #111111;
+    border: 2px solid white;
+    border-radius: 50%;
+  }
+
+  .chat-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 24px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input:focus {
+    border-color: #111111;
+  }
+
+  .send-button {
+    background: none;
+    border: none;
+    padding: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .send-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  .suggestion-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #111111;
+  }
+
+  .chip:hover {
+    background: #e5e7eb;
+    color: #111111;
+  }
+
+  /* Expanded State Styles */
+  .expanded-state {
+    display: none;
+    height: 500px;
+    flex-direction: column;
+  }
+
+  .expanded .expanded-state {
+    display: flex;
+  }
+
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-text h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .minimize-button {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+  }
+
+  .minimize-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .message {
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+
+  .bot-message {
+    align-self: flex-start;
+  }
+
+  .user-message {
+    align-self: flex-end;
+  }
+
+  .message-content {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .bot-message .message-content {
+    background: #f3f4f6;
+    color: #111111;
+    border-bottom-left-radius: 4px;
+  }
+
+  .user-message .message-content {
+    background: #111111;
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .privacy-notice {
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .privacy-link {
+    color: #111111;
+    text-decoration: underline;
+  }
+
+  .privacy-link:hover {
+    color: #111111;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 640px) {
+    .ai-chat-widget {
+      padding: 0 16px;
+    }
+
+    .ai-chat-widget.expanded {
+      width: calc(100vw - 32px);
+      max-width: calc(100vw - 32px);
+      right: 16px;
+      left: 16px;
+    }
+
+    .suggestion-chips {
+      flex-direction: column;
+    }
+
+    .chip {
+      text-align: left;
+    }
+  }
+</style>
+
+<script>
+  // Chat Widget State Management
+  class AIChat {
+    constructor() {
+      this.widget = document.getElementById('ai-chat-widget');
+      this.collapsedInput = document.getElementById('chat-input');
+      this.expandedInput = document.getElementById('chat-input-expanded');
+      this.messagesContainer = document.getElementById('chat-messages');
+      this.isExpanded = false;
+      this.isTyping = false;
+
+      this.init();
+    }
+
+    init() {
+      // Handle input focus and typing in collapsed state
+      this.collapsedInput.addEventListener('focus', () => this.handleInputFocus());
+      this.collapsedInput.addEventListener('input', () => this.handleInputChange());
+      
+      // Handle expanded input
+      this.expandedInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          this.sendMessage();
+        }
+      });
+
+      // Send buttons
+      document.querySelectorAll('.send-button').forEach(btn => {
+        btn.addEventListener('click', () => this.sendMessage());
+      });
+
+      // Minimize button
+      document.querySelector('.minimize-button').addEventListener('click', () => {
+        this.collapse();
+      });
+
+      // Suggestion chips
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          const message = e.target.dataset.message;
+          this.expand();
+          setTimeout(() => {
+            this.sendMessage(message);
+          }, 300);
+        });
+      });
+
+      // Click outside to collapse
+      document.addEventListener('click', (e) => {
+        if (this.isExpanded && !this.widget.contains(e.target)) {
+          this.collapse();
+        }
+      });
+    }
+
+    handleInputFocus() {
+      this.expand();
+      setTimeout(() => {
+        this.expandedInput.focus();
+      }, 300);
+    }
+
+    handleInputChange() {
+      if (!this.isTyping && this.collapsedInput.value.trim()) {
+        this.isTyping = true;
+        this.expand();
+        setTimeout(() => {
+          this.expandedInput.value = this.collapsedInput.value;
+          this.expandedInput.focus();
+          this.collapsedInput.value = '';
+        }, 300);
+      }
+    }
+
+    expand() {
+      if (!this.isExpanded) {
+        this.isExpanded = true;
+        this.widget.classList.add('expanded');
+      }
+    }
+
+    collapse() {
+      if (this.isExpanded) {
+        this.isExpanded = false;
+        this.isTyping = false;
+        this.widget.classList.remove('expanded');
+        this.expandedInput.value = '';
+      }
+    }
+
+    sendMessage(messageText = null) {
+      const message = messageText || this.expandedInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      this.addMessage(message, 'user');
+      
+      // Clear input
+      if (!messageText) {
+        this.expandedInput.value = '';
+      }
+
+      // Show typing indicator and respond
+      setTimeout(() => {
+        this.addBotResponse(message);
+      }, 1000);
+    }
+
+    addMessage(text, sender) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender}-message`;
+      messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+      
+      this.messagesContainer.appendChild(messageDiv);
+      this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+    }
+
+    addBotResponse(userMessage) {
+      // Simple response logic for recruitment-related queries
+      const responses = {
+        'services': "Inventure offers comprehensive recruitment services including executive search, permanent placement, temporary staffing, and talent consulting. We specialize in finding the right candidates for your specific industry needs.",
+        'process': "Our hiring process involves: 1) Understanding your requirements, 2) Sourcing and screening candidates, 3) Conducting interviews, 4) Reference checks, 5) Final placement and onboarding support.",
+        'different': "What sets Inventure apart is our personalized approach, industry expertise, and commitment to long-term partnerships. We don't just fill positions - we help build teams that drive success.",
+        'default': "That's a great question! I'd be happy to connect you with one of our recruitment specialists who can provide detailed information about how Inventure can help with your specific needs. Would you like me to arrange a consultation?"
+      };
+
+      let response = responses.default;
+      const lowerMessage = userMessage.toLowerCase();
+
+      if (lowerMessage.includes('service') || lowerMessage.includes('offer')) {
+        response = responses.services;
+      } else if (lowerMessage.includes('process') || lowerMessage.includes('work') || lowerMessage.includes('how')) {
+        response = responses.process;
+      } else if (lowerMessage.includes('different') || lowerMessage.includes('special') || lowerMessage.includes('unique')) {
+        response = responses.different;
+      }
+
+      this.addMessage(response, 'bot');
+    }
+  }
+
+  // Initialize the chat widget when DOM is loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    new AIChat();
+  });
+</script>
