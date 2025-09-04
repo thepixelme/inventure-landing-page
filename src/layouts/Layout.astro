@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 ---
 
@@ -20,6 +21,7 @@ import '../styles/global.css';
 		<main>
 			<slot />
 		</main>
+		<SiteFooter />
 	</body>
 </html>
 
@@ -28,10 +30,12 @@ import '../styles/global.css';
 	body {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+		min-height: 100%;
+		display: flex;
+		flex-direction: column;
 	}
 	
 	main {
-		min-height: 100vh;
+		flex: 1;
 	}
 </style>
