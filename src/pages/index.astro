@@ -1,8 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import HowItWorksSection from '../components/HowItWorksSection.astro';
+import BenefitsSection from '../components/BenefitsSection.astro';
+import SocialProofSection from '../components/SocialProofSection.astro';
+import CTASection from '../components/CTASection.astro';
 ---
 
 <Layout>
-  <HeroSection />
+  <section id="home">
+    <HeroSection />
+  </section>
+  
+  <section id="features">
+    <FeaturesSection />
+  </section>
+  
+  <section id="how-it-works">
+    <HowItWorksSection />
+  </section>
+  
+  <section id="benefits">
+    <BenefitsSection />
+  </section>
+  
+  <section id="testimonials">
+    <SocialProofSection />
+  </section>
+  
+  <CTASection />
 </Layout>

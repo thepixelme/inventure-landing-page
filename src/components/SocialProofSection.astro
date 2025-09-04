@@ -1,0 +1,266 @@
+---
+// SocialProofSection component
+---
+
+<section class="social-proof">
+  <div class="social-proof-container">
+    <div class="metrics-section">
+      <h2 class="metrics-title">Trusted by Industry Leaders</h2>
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">50,000+</div>
+          <div class="metric-label">Successful Placements</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">1,200+</div>
+          <div class="metric-label">Active Brokers</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">$240M+</div>
+          <div class="metric-label">Revenue Generated</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">98%</div>
+          <div class="metric-label">Client Retention</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="companies-section">
+      <p class="companies-label">Powering recruitment for companies like</p>
+      <div class="companies-grid">
+        <!-- Placeholder company logos - in production these would be actual company logos -->
+        <div class="company-placeholder">TechCorp</div>
+        <div class="company-placeholder">InnovateHQ</div>
+        <div class="company-placeholder">GrowthLabs</div>
+        <div class="company-placeholder">ScaleWorks</div>
+        <div class="company-placeholder">FutureFlow</div>
+        <div class="company-placeholder">NextGen</div>
+      </div>
+    </div>
+    
+    <div class="testimonial-section">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.04 0.64C3.52 0.64 0.64 3.52 0.64 7.04V16.96C0.64 20.48 3.52 23.36 7.04 23.36H16.96C20.48 23.36 23.36 20.48 23.36 16.96V14.08C23.36 10.56 20.48 7.68 16.96 7.68H10.24C9.6 7.68 9.6 7.04 10.24 7.04H16.96C17.6 7.04 18.24 6.4 18.24 5.76V7.04C18.24 3.52 15.36 0.64 11.84 0.64H7.04Z" fill="currentColor" opacity="0.1"/>
+          </svg>
+          <blockquote>
+            "Inventure transformed our recruitment process completely. We went from struggling to fill positions for months to having a 95% success rate within weeks. The AI-driven matching is incredible, and the broker community has been invaluable for sharing insights and opportunities."
+          </blockquote>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-info">
+            <div class="author-name">Sarah Chen</div>
+            <div class="author-title">Head of Talent Acquisition, TechCorp</div>
+          </div>
+          <div class="author-avatar">
+            <div class="avatar-placeholder">SC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .social-proof {
+    background-color: #f8f9fa;
+    padding: 8rem 2rem;
+  }
+  
+  .social-proof-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .metrics-section {
+    margin-bottom: 4rem;
+  }
+  
+  .metrics-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 3rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+  
+  .metric-item {
+    text-align: center;
+  }
+  
+  .metric-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .metric-label {
+    font-size: 0.875rem;
+    color: #666666;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .companies-section {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+  
+  .companies-label {
+    font-size: 0.875rem;
+    color: #666666;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+  
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  .company-placeholder {
+    padding: 1.5rem;
+    background-color: white;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    color: #666666;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+  
+  .company-placeholder:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .testimonial-section {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .testimonial-card {
+    max-width: 800px;
+    background-color: white;
+    border-radius: 1rem;
+    padding: 3rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .testimonial-quote {
+    margin-bottom: 2rem;
+  }
+  
+  .testimonial-quote svg {
+    color: #111111;
+    margin-bottom: 1rem;
+  }
+  
+  .testimonial-quote blockquote {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #111111;
+    margin: 0;
+    font-style: italic;
+  }
+  
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .author-info {
+    flex: 1;
+  }
+  
+  .author-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 0.25rem;
+  }
+  
+  .author-title {
+    font-size: 0.875rem;
+    color: #666666;
+  }
+  
+  .author-avatar {
+    flex-shrink: 0;
+  }
+  
+  .avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    background-color: #111111;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  
+  @media (max-width: 768px) {
+    .social-proof {
+      padding: 6rem 1rem;
+    }
+    
+    .metrics-title {
+      font-size: 2rem;
+    }
+    
+    .metric-value {
+      font-size: 2.5rem;
+    }
+    
+    .companies-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .testimonial-card {
+      padding: 2rem;
+    }
+    
+    .testimonial-quote blockquote {
+      font-size: 1rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .metric-value {
+      font-size: 2rem;
+    }
+    
+    .companies-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .testimonial-author {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  }
+</style>

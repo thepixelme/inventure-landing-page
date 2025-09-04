@@ -1,0 +1,209 @@
+---
+// HowItWorksSection component
+---
+
+<section class="how-it-works">
+  <div class="how-it-works-container">
+    <div class="section-header">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        Three simple steps to transform your recruitment process
+      </p>
+    </div>
+    
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-number">
+          <span>1</span>
+        </div>
+        <h3 class="step-title">Connect & Configure</h3>
+        <p class="step-description">
+          Join our platform and set up your recruitment preferences. Define your target roles, industries, and commission structures.
+        </p>
+      </div>
+      
+      <div class="step-connector">
+        <div class="connector-line"></div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">
+          <span>2</span>
+        </div>
+        <h3 class="step-title">AI-Powered Matching</h3>
+        <p class="step-description">
+          Our intelligent system analyzes your network, identifies opportunities, and matches candidates with the right positions automatically.
+        </p>
+      </div>
+      
+      <div class="step-connector">
+        <div class="connector-line"></div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">
+          <span>3</span>
+        </div>
+        <h3 class="step-title">Scale & Succeed</h3>
+        <p class="step-description">
+          Execute placements through our broker network, share in the revenue, and continuously improve with data-driven insights.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    background-color: #f8f9fa;
+    padding: 8rem 2rem;
+  }
+  
+  .how-it-works-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: #666666;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  .steps-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  
+  .step {
+    flex: 1;
+    text-align: center;
+    max-width: 320px;
+  }
+  
+  .step-number {
+    width: 60px;
+    height: 60px;
+    background-color: #111111;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .step-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 1rem;
+  }
+  
+  .step-description {
+    color: #666666;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  .step-connector {
+    flex-shrink: 0;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+  }
+  
+  .connector-line {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(17, 17, 17, 0.2);
+    position: relative;
+  }
+  
+  .connector-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border: 2px solid rgba(17, 17, 17, 0.2);
+    border-left: none;
+    border-bottom: none;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  
+  @media (max-width: 768px) {
+    .how-it-works {
+      padding: 6rem 1rem;
+    }
+    
+    .section-header {
+      margin-bottom: 3rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+    }
+    
+    .steps-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+    }
+    
+    .step {
+      max-width: 400px;
+    }
+    
+    .step-connector {
+      width: 40px;
+      height: 40px;
+      padding-top: 0;
+    }
+    
+    .connector-line {
+      width: 2px;
+      height: 40px;
+    }
+    
+    .connector-line::after {
+      top: auto;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%) rotate(135deg);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .step-connector {
+      display: none;
+    }
+    
+    .steps-container {
+      gap: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+// CTASection component
+---
+
+<section class="cta">
+  <div class="cta-container">
+    <div class="cta-content">
+      <div class="cta-label">
+        Ready to Transform Your Recruitment?
+      </div>
+      
+      <h2 class="cta-title">
+        Join 1,200+ Brokers Already Scaling Their Success
+      </h2>
+      
+      <p class="cta-description">
+        Experience the future of recruitment today. Start with a personalized demo 
+        and see how our AI-driven platform can 10x your placement efficiency.
+      </p>
+      
+      <div class="cta-actions">
+        <button class="cta-primary">
+          Book Your Demo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="cta-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+          </svg>
+          Watch 2-min Overview
+        </button>
+      </div>
+      
+      <div class="cta-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>No setup fees • 30-day free trial • Cancel anytime</span>
+      </div>
+    </div>
+    
+    <!-- Future AI/Community Integration Notes -->
+    <!-- 
+    This section could integrate:
+    1. Real-time broker activity feed showing recent successful placements
+    2. AI-powered personalized demo suggestions based on user's industry
+    3. Community testimonials that update dynamically from recent broker reviews
+    4. Smart scheduling that considers optimal demo times based on user's timezone and behavior
+    -->
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: linear-gradient(135deg, #111111 0%, #333333 100%);
+    padding: 8rem 2rem;
+    color: white;
+  }
+  
+  .cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+  }
+  
+  .cta-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+    color: white;
+  }
+  
+  .cta-description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    max-width: 600px;
+  }
+  
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  
+  .cta-primary {
+    background-color: white;
+    color: #111111;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  }
+  
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.3);
+    background-color: #f8f9fa;
+  }
+  
+  .cta-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .cta-secondary:hover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .cta-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .cta-note svg {
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .cta {
+      padding: 6rem 1rem;
+    }
+    
+    .cta-title {
+      font-size: 2.25rem;
+    }
+    
+    .cta-actions {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .cta-primary,
+    .cta-secondary {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .cta-title {
+      font-size: 1.875rem;
+    }
+    
+    .cta-description {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .cta-note {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.25rem;
+    }
+    
+    .cta-note span {
+      font-size: 0.75rem;
+    }
+  }
+</style>

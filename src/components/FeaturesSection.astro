@@ -1,0 +1,169 @@
+---
+// FeaturesSection component
+---
+
+<section class="features">
+  <div class="features-container">
+    <div class="features-header">
+      <h2 class="features-title">Everything you need to scale</h2>
+      <p class="features-subtitle">
+        Four powerful pillars working together to revolutionize your recruitment process
+      </p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Revenue Sharing</h3>
+        <p class="feature-description">
+          Align incentives with a transparent revenue-sharing model that rewards performance and builds long-term partnerships.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 11L12 6L17 11M12 18V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Marketing Engine</h3>
+        <p class="feature-description">
+          Amplify your reach with automated marketing tools that connect the right candidates with the right opportunities.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 21V19C22.9993 17.1137 21.765 15.4628 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 3.13C17.7651 3.46284 19.0003 5.11405 19.0003 7C19.0003 8.88595 17.7651 10.5372 16 10.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Broker Community</h3>
+        <p class="feature-description">
+          Join a competitive network of top brokers, sharing insights, opportunities, and driving collective success.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.663 17H4C1.791 17 0 15.209 0 13V4C0 1.791 1.791 0 4 0H9.663C11.407 0 12.828 1.42 12.828 3.163V13.837C12.828 15.58 11.407 17 9.663 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 3.5)"/>
+            <circle cx="18" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 21V19C16 16.7909 17.7909 15 20 15H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">AI-Driven Learning</h3>
+        <p class="feature-description">
+          Leverage intelligent insights and continuous learning to improve matching accuracy and placement success rates.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    background-color: white;
+    padding: 8rem 2rem;
+  }
+  
+  .features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .features-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .features-subtitle {
+    font-size: 1.125rem;
+    color: #666666;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  
+  .feature-card {
+    padding: 2rem;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+    background-color: white;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #f8f9fa;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #111111;
+  }
+  
+  .feature-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 0.75rem;
+  }
+  
+  .feature-description {
+    color: #666666;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .features {
+      padding: 6rem 1rem;
+    }
+    
+    .features-header {
+      margin-bottom: 3rem;
+    }
+    
+    .features-title {
+      font-size: 2rem;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    .feature-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
