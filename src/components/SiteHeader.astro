@@ -19,6 +19,7 @@
     </nav>
     
     <div class="cta-section">
+      <a href="/login" class="login-link">Login</a>
       <button class="cta-button">Get Started</button>
     </div>
   </div>
@@ -73,15 +74,61 @@
     color: #111111;
     font-weight: 500;
     transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #111111;
+    transition: width 0.3s ease;
   }
 
   .nav-links a:hover {
-    color: #111111;
-    text-decoration: underline;
+    color: rgba(17, 17, 17, 0.8);
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
   }
 
   .cta-section {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .login-link {
+    color: #111111;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .login-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #111111;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .login-link:hover {
+    color: rgba(17, 17, 17, 0.7);
+  }
+
+  .login-link:hover::after {
+    width: 100%;
   }
 
   .cta-button {
@@ -96,7 +143,8 @@
   }
 
   .cta-button:hover {
-    opacity: 0.6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.15);
   }
 
   @media (max-width: 768px) {
@@ -110,6 +158,14 @@
     
     .logo span {
       font-size: 1.25rem;
+    }
+    
+    .cta-section {
+      gap: 1rem;
+    }
+    
+    .login-link {
+      font-size: 0.875rem;
     }
     
     .cta-button {
