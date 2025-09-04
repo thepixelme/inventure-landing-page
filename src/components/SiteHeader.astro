@@ -33,6 +33,12 @@
   
   <div class="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <button class="mobile-close-button" aria-label="Close mobile menu">
+          <span class="close-icon"></span>
+        </button>
+      </div>
+      
       <nav class="mobile-navigation">
         <ul class="mobile-nav-links">
           <li><a href="#features">Features</a></li>
@@ -130,7 +136,7 @@
     flex-shrink: 0;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .login-link {
@@ -234,16 +240,64 @@
     width: 280px;
     height: 100%;
     background-color: white;
-    padding: 2rem;
+    padding: 1rem 2rem 2rem 2rem;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
   }
 
+  .mobile-menu-header {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 0.5rem;
+  }
+
+  .mobile-close-button {
+    width: 2rem;
+    height: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .mobile-close-button:hover {
+    background-color: rgba(17, 17, 17, 0.1);
+  }
+
+  .close-icon {
+    width: 18px;
+    height: 18px;
+    position: relative;
+  }
+
+  .close-icon::before,
+  .close-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    background-color: #111111;
+    transform-origin: center;
+  }
+
+  .close-icon::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .close-icon::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
   .mobile-navigation {
-    flex-grow: 1;
-    padding-top: 2rem;
+    flex-shrink: 0;
   }
 
   .mobile-nav-links {
@@ -275,8 +329,7 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    border-top: 1px solid rgba(17, 17, 17, 0.1);
-    padding-top: 1.5rem;
+    padding-top: 1rem;
   }
 
   .mobile-login-link {
@@ -284,7 +337,7 @@
     text-decoration: none;
     font-size: 1rem;
     font-weight: 400;
-    padding: 0.75rem 0;
+    padding: 0.4rem 0;
     text-align: center;
     border: 1px solid rgba(17, 17, 17, 0.2);
     border-radius: 0.375rem;
@@ -351,6 +404,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     const mobileMenuButton = document.querySelector('.mobile-menu-button') as HTMLButtonElement | null;
     const mobileMenu = document.querySelector('.mobile-menu') as HTMLElement | null;
+    const mobileCloseButton = document.querySelector('.mobile-close-button') as HTMLButtonElement | null;
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
     const body = document.body;
     
@@ -377,6 +431,10 @@
     }
     
     mobileMenuButton.addEventListener('click', toggleMobileMenu);
+    
+    if (mobileCloseButton) {
+      mobileCloseButton.addEventListener('click', closeMobileMenu);
+    }
     
     mobileNavLinks.forEach(link => {
       link.addEventListener('click', closeMobileMenu);
