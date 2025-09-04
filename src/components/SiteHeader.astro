@@ -5,12 +5,13 @@
 <header class="site-header">
   <div class="header-container">
     <div class="logo">
-      <span>Inventure</span>
+      <a href="/#home">
+        <span>Inventure</span>
+      </a>
     </div>
     
     <nav class="navigation">
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#benefits">Benefits</a></li>
@@ -49,8 +50,12 @@
     flex-shrink: 0;
   }
 
+  .logo a {
+    text-decoration: none;
+  }
+
   .logo span {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: bold;
     color: #111111;
   }
@@ -72,7 +77,8 @@
   .nav-links a {
     text-decoration: none;
     color: #111111;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 400;
     transition: all 0.2s ease;
     position: relative;
   }
@@ -80,10 +86,10 @@
   .nav-links a::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -3px;
     left: 0;
     width: 0;
-    height: 2px;
+    height: 1px;
     background-color: #111111;
     transition: width 0.3s ease;
   }
@@ -106,7 +112,8 @@
   .login-link {
     color: #111111;
     text-decoration: none;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 400;
     transition: all 0.2s ease;
     position: relative;
   }
@@ -114,10 +121,10 @@
   .login-link::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -3px;
     left: 50%;
     width: 0;
-    height: 2px;
+    height: 1px;
     background-color: #111111;
     transition: all 0.3s ease;
     transform: translateX(-50%);
